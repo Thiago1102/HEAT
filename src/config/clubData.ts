@@ -23,6 +23,7 @@ export interface GalleryImage {
   id: string;
   src: string;
   alt: string;
+  type?: "image" | "video";
 }
 
 export interface ScheduleItem {
@@ -106,12 +107,17 @@ export const clubData = {
     { id: "vip-3", name: "Mesa Platinum", capacity: 12, price: 800, includes: "3 botellas + mixers + servicio" },
   ] as VipTable[],
 
+  // Archivos en public/media/. Ejemplo: { src: "/media/gallery-01.jpg", type: "image" }
+  // o { src: "/media/clip-01.mp4", type: "video" }
   gallery: Array.from({ length: 8 }, (_, i) => ({
     id: `img-${i + 1}`,
-    // Reemplaza por rutas reales: "/images/gallery/1.jpg"
     src: "",
     alt: `Foto ${i + 1}`,
+    type: "image" as const,
   })) as GalleryImage[],
+
+  // Vídeo de fondo del Hero, por ejemplo "/media/hero.mp4". Vacío = sin vídeo.
+  heroVideo: "",
 
   schedule: [
     { days: "Jueves", hours: "23:00 – 05:00" },

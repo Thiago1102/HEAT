@@ -1,6 +1,25 @@
-import { CalendarDays, Clock, Ticket } from "lucide-react";
 import { clubData } from "../config/clubData";
-import { formatDate, formatPrice } from "../lib/format";
+import { formatDate } from "../lib/format";
+
+const POSTER = "/media/poster-club.jpg";
+
+function ClubVideo({ className }: { className: string }) {
+  return (
+    <video
+      className={className}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      poster={POSTER}
+      aria-hidden="true"
+    >
+      <source src="/media/video-club.webm" type="video/webm" />
+      <source src="/media/video-club.mp4" type="video/mp4" />
+    </video>
+  );
+}
 
 export default function Hero() {
   const today = new Date().toISOString().slice(0, 10);
@@ -9,42 +28,40 @@ export default function Hero() {
     .sort((a, b) => a.date.localeCompare(b.date));
   const next = upcoming.find((e) => e.featured) ?? upcoming[0];
 
-  return (
-    <section id="top" className="flex min-h-screen items-center border-b border-white/10 pt-16">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 text-center">
-        <p className="mb-4 text-sm uppercase tracking-[0.3em] text-orange-500">{clubData.tagline}</p>
-        <h1 className="text-6xl font-black tracking-widest sm:text-8xl">{clubData.name}</h1>
-        <p className="mx-auto mt-4 max-w-xl text-neutral-400">{clubData.description}</p>
+  const subtitle = next ? `${formatDate(next.date)} · ${next.title}` : clubData.tagline;
 
-        {next && (
-          <div className="mx-auto mt-12 max-w-md rounded-lg border border-white/10 bg-neutral-900 p-6 text-left">
-            <span className="text-xs uppercase tracking-widest text-orange-500">Próximo evento</span>
-            <h2 className="mt-2 text-2xl font-bold">{next.title}</h2>
-            <p className="text-sm text-neutral-400">{next.djs.join(" · ")}</p>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm text-neutral-300">
-              <span className="flex items-center gap-1">
-                <CalendarDays className="h-4 w-4" /> {formatDate(next.date)}
-              </span>
-              <span className="flex items-center gap-1">
-                <Clock className="h-4 w-4" /> {next.doors}
-              </span>
-            </div>
-            {next.soldOut ? (
-              <span className="mt-6 block rounded bg-neutral-800 py-3 text-center font-semibold uppercase text-neutral-500">
-                Agotado
-              </span>
-            ) : (
-              <a
-                href={next.ticketUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 flex items-center justify-center gap-2 rounded bg-orange-500 py-3 font-semibold uppercase text-black hover:bg-orange-400"
-              >
-                <Ticket className="h-4 w-4" /> Entradas desde {formatPrice(next.price)}
-              </a>
-            )}
-          </div>
-        )}
+  return (
+    <section id="top" className="relative h-screen w-full overflow-hidden bg-[#050505] text-white">
+      {/* Móvil: vídeo vertical a pantalla completa */}
+      <ClubVideo className="absolute inset-0 h-screen w-full object-cover md:hidden" />
+
+      {/* Escritorio: capa 1 (ambiente desenfocado) + capa 2 (vídeo nítido con bordes fundidos) */}
+      <div className="absolute inset-0 hidden md:block">
+        <ClubVideo className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-50 will-change-transform" />
+        <div className="absolute inset-0 flex justify-center">
+          <ClubVideo className="h-full w-auto max-w-full object-cover [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]" />
+        </div>
+      </div>
+
+      <div className="absolute inset-0 bg-black/45" />
+
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
+        <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-[#D4AF37] sm:text-sm">{subtitle}</p>
+        <h1 className="text-7xl font-black uppercase tracking-[0.2em] sm:text-9xl">{clubData.name}</h1>
+        <div className="mt-10 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+          <a
+            href="#eventos"
+            className="bg-[#D4AF37] px-10 py-4 text-sm font-bold uppercase tracking-[0.25em] text-black transition hover:bg-[#e6c24f]"
+          >
+            Entradas
+          </a>
+          <a
+            href="#vip"
+            className="border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+          >
+            Mesas VIP
+          </a>
+        </div>
       </div>
     </section>
   );
