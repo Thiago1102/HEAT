@@ -1,6 +1,12 @@
-import { clubData } from "../config/clubData";
+import { useRef } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { useGSAP } from "@gsap/react";
+import { clubData, whatsappUrl } from "../config/clubData";
 import { formatDate } from "../lib/format";
 import BrandName from "./BrandName";
+
+gsap.registerPlugin(SplitText, useGSAP);
 
 const POSTER = "/media/poster-club.jpg";
 
@@ -23,6 +29,16 @@ function ClubVideo({ className }: { className: string }) {
 }
 
 export default function Hero() {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      const split = SplitText.create(titleRef.current, { type: "chars" });
+      gsap.from(split.chars, { autoAlpha: 0, stagger: 0.50 });
+    },
+    { scope: titleRef },
+  );
+
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = [...clubData.events]
     .filter((e) => e.date >= today)
@@ -48,21 +64,23 @@ export default function Hero() {
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-[#D4AF37] sm:text-sm">{subtitle}</p>
-        <h1 className="text-red-600">
-          <BrandName className="text-7xl sm:text-9xl" />
+        <h1 ref={titleRef} className="text-red-600">
+          <BrandName className="text-5xl sm:text-7xl md:text-9xl" />
         </h1>
         <div className="mt-10 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
           <a
-            href="#eventos"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[#D4AF37] px-10 py-4 text-sm font-bold uppercase tracking-[0.25em] text-black transition hover:bg-[#e6c24f]"
           >
-            Entradas
+            Reservar
           </a>
           <a
-            href="#vip"
+            href="#quienes-somos"
             className="border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
           >
-            Mesas VIP
+            Quiénes somos
           </a>
         </div>
       </div>

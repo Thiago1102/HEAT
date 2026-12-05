@@ -11,19 +11,10 @@ export interface ClubEvent {
   soldOut?: boolean;
 }
 
-export interface VipTable {
-  id: string;
-  name: string;
-  capacity: number;
-  price: number;
-  includes: string;
-}
-
 export interface GalleryImage {
   id: string;
   src: string;
   alt: string;
-  type?: "image" | "video";
 }
 
 export interface ScheduleItem {
@@ -41,6 +32,22 @@ export interface NavLink {
   href: string;
 }
 
+export interface Offering {
+  icon: "music" | "sparkles" | "wine" | "crown";
+  title: string;
+  description: string;
+}
+
+export interface AboutSection {
+  title: string;
+  paragraphs: string[];
+}
+
+export interface OfferingsSection {
+  title: string;
+  items: Offering[];
+}
+
 export const clubData = {
   name: "HEAT",
   tagline: "Noche. Música. Sin límites.",
@@ -50,8 +57,8 @@ export const clubData = {
   minAge: 18,
 
   navLinks: [
-    { label: "Eventos", href: "#eventos" },
-    { label: "VIP", href: "#vip" },
+    { label: "Quiénes somos", href: "#quienes-somos" },
+    { label: "Qué ofrecemos", href: "#ofrecemos" },
     { label: "Galería", href: "#galeria" },
     { label: "Contacto", href: "#contacto" },
   ] as NavLink[],
@@ -101,20 +108,44 @@ export const clubData = {
     },
   ] as ClubEvent[],
 
-  vipTables: [
-    { id: "vip-1", name: "Mesa Silver", capacity: 6, price: 250, includes: "1 botella + mixers" },
-    { id: "vip-2", name: "Mesa Gold", capacity: 8, price: 450, includes: "2 botellas + mixers" },
-    { id: "vip-3", name: "Mesa Platinum", capacity: 12, price: 800, includes: "3 botellas + mixers + servicio" },
-  ] as VipTable[],
+  about: {
+    title: "Quiénes somos",
+    paragraphs: [
+      "HEAT nace con una idea simple: una noche intensa de principio a fin.",
+      "Somos un equipo de DJs, productores y anfitriones que cuida cada detalle, desde el sonido hasta la atención en la puerta.",
+    ],
+  } as AboutSection,
 
-  // Archivos en public/media/. Ejemplo: { src: "/media/gallery-01.jpg", type: "image" }
-  // o { src: "/media/clip-01.mp4", type: "video" }
-  gallery: Array.from({ length: 8 }, (_, i) => ({
-    id: `img-${i + 1}`,
-    src: "",
-    alt: `Foto ${i + 1}`,
-    type: "image" as const,
-  })) as GalleryImage[],
+  offerings: {
+    title: "Qué ofrecemos",
+    items: [
+      { icon: "music", title: "Música en directo", description: "Los mejores DJs de house, techno y latin, cada fin de semana." },
+      { icon: "sparkles", title: "Noches temáticas", description: "Producciones especiales, lanzamientos y fiestas de temporada." },
+      { icon: "wine", title: "Barra premium", description: "Cócteles de autor y botellas selectas para compartir." },
+      { icon: "crown", title: "Zonas privadas", description: "Espacios exclusivos para grupos y celebraciones." },
+    ],
+  } as OfferingsSection,
+
+  // Archivos en public/media/. Ejemplo: { id: "barra", src: "/media/barra.jpeg", alt: "Barra" }
+  gallery: [
+    { id: "champagne-vertido", src: "/media/champagne-vertido.jpeg", alt: "Copa de champagne siendo servida" },
+    { id: "neon-fachada", src: "/media/neon-fachada.jpeg", alt: "Neón HEAT en la fachada" },
+    { id: "barra-copas", src: "/media/barra-copas.jpeg", alt: "Barra con copas boca abajo" },
+    { id: "botella-ruinart-blanc", src: "/media/botella-ruinart-blanc.jpeg", alt: "Botella Ruinart Blanc de Blancs" },
+    { id: "botella-ruinart-rose", src: "/media/botella-ruinart-rose.jpeg", alt: "Botella Ruinart Rosé" },
+    { id: "cubo-moet-azul", src: "/media/cubo-moet-azul.jpeg", alt: "Cubo de hielo con Moët & Chandon" },
+    { id: "neon-jack-daniels", src: "/media/neon-jack-daniels.jpeg", alt: "Neón Jack Daniel's" },
+    { id: "mesa-royal-bliss", src: "/media/mesa-royal-bliss.jpeg", alt: "Mesa con cubo de champagne" },
+    { id: "neon-azul", src: "/media/neon-azul.jpeg", alt: "Neón azul HEAT" },
+    { id: "cubo-moet-rosa", src: "/media/cubo-moet-rosa.jpeg", alt: "Cubo de hielo con Moët y Ruinart" },
+    { id: "sala-privada", src: "/media/sala-privada.jpeg", alt: "Sala privada" },
+    { id: "botella-moet-imperial", src: "/media/botella-moet-imperial.jpeg", alt: "Botella Moët Imperial en hielo" },
+    { id: "mesa-reservado", src: "/media/mesa-reservado.jpeg", alt: "Mesa reservada con botellas" },
+    { id: "brindis-copas", src: "/media/brindis-copas.jpeg", alt: "Brindis con copas" },
+    { id: "brindis-flautas", src: "/media/brindis-flautas.jpeg", alt: "Brindis con copas de champagne" },
+    { id: "brindis-detalle", src: "/media/brindis-detalle.jpeg", alt: "Detalle de brindis" },
+    { id: "cajas-red-bull", src: "/media/cajas-red-bull.jpeg", alt: "Cajas de Red Bull" },
+  ] as GalleryImage[],
 
   // Vídeo de fondo del Hero, por ejemplo "/media/hero.mp4". Vacío = sin vídeo.
   heroVideo: "",
@@ -135,8 +166,6 @@ export const clubData = {
   whatsapp: {
     // Formato internacional sin "+" ni espacios
     number: "34600000000",
-    vipMessage:
-      "Hola, quiero reservar mesa VIP.\nMesa: {table}\nFecha: {date}\nPersonas: {guests}\nNombre: {name}\nTeléfono: {phone}",
   },
 
   social: [
@@ -161,3 +190,5 @@ export const clubData = {
 };
 
 export type ClubData = typeof clubData;
+
+export const whatsappUrl = `https://wa.me/${clubData.whatsapp.number}`;

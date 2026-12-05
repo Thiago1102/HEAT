@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import EventsSection from "./components/EventsSection";
-import VipBooking from "./components/VipBooking";
+import About from "./components/About";
+import Offerings from "./components/Offerings";
 import Gallery from "./components/Gallery";
 import Footer from "./components/Footer";
 
@@ -11,8 +11,8 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <EventsSection />
-        <VipBooking />
+        <About />
+        <Offerings />
         <Gallery />
       </main>
       <Footer />

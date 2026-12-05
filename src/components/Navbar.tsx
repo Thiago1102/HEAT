@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Flame } from "lucide-react";
-import { clubData } from "../config/clubData";
+import { clubData, whatsappUrl } from "../config/clubData";
 import BrandName from "./BrandName";
 
 export default function Navbar() {
@@ -24,7 +24,9 @@ export default function Navbar() {
           ))}
           <li>
             <a
-              href="#vip"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded border border-orange-500 px-4 py-2 text-sm font-semibold uppercase text-orange-500 hover:bg-orange-500 hover:text-black"
             >
               Reservar
@@ -57,7 +59,9 @@ export default function Navbar() {
           ))}
           <li>
             <a
-              href="#vip"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="mt-2 block rounded bg-orange-500 py-2 text-center text-sm font-semibold uppercase text-black"
             >
