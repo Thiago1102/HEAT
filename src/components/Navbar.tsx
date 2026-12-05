@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { Menu, X, Flame } from "lucide-react";
 import { clubData } from "../config/clubData";
+import BrandName from "./BrandName";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-neutral-950/90 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 animate-header-fade border-b border-white/10 bg-neutral-950/90 backdrop-blur motion-reduce:animate-none">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <a href="#top" className="flex items-center gap-2 text-xl font-bold tracking-widest">
+        <a href="#top" className="flex items-center gap-2 text-red-600">
           <Flame className="h-5 w-5 text-orange-500" />
-          {clubData.name}
+          <BrandName className="text-2xl" />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">

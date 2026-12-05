@@ -1,5 +1,6 @@
 import { clubData } from "../config/clubData";
 import { formatDate } from "../lib/format";
+import BrandName from "./BrandName";
 
 const POSTER = "/media/poster-club.jpg";
 
@@ -47,7 +48,9 @@ export default function Hero() {
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-[#D4AF37] sm:text-sm">{subtitle}</p>
-        <h1 className="text-7xl font-black uppercase tracking-[0.2em] sm:text-9xl">{clubData.name}</h1>
+        <h1 className="text-red-600">
+          <BrandName className="text-7xl sm:text-9xl" />
+        </h1>
         <div className="mt-10 flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
           <a
             href="#eventos"
