@@ -109,10 +109,9 @@ export const clubData = {
   ] as ClubEvent[],
 
   about: {
-    title: "Quiénes somos",
     paragraphs: [
       "HEAT nace con una idea simple: una noche intensa de principio a fin.",
-      "Somos un equipo de DJs, productores y anfitriones que cuida cada detalle, desde el sonido hasta la atención en la puerta.",
+      "Situada en una ubicación privilegiada en el corazón de Madrid, [HEAT Madrid](https://www.instagram.com/heat_madrid/) redefine el concepto de club nocturno. Nuestro espacio de **dos plantas** combina una pista principal vibrante con exclusivos reservados VIP, ofreciendo el equilibrio perfecto entre elegancia, diversión y cercanía.",
     ],
   } as AboutSection,
 
@@ -142,7 +141,6 @@ export const clubData = {
     { id: "botella-moet-imperial", src: "/media/botella-moet-imperial.jpeg", alt: "Botella Moët Imperial en hielo" },
     { id: "mesa-reservado", src: "/media/mesa-reservado.jpeg", alt: "Mesa reservada con botellas" },
     { id: "brindis-copas", src: "/media/brindis-copas.jpeg", alt: "Brindis con copas" },
-    { id: "brindis-flautas", src: "/media/brindis-flautas.jpeg", alt: "Brindis con copas de champagne" },
     { id: "brindis-detalle", src: "/media/brindis-detalle.jpeg", alt: "Detalle de brindis" },
     { id: "cajas-red-bull", src: "/media/cajas-red-bull.jpeg", alt: "Cajas de Red Bull" },
   ] as GalleryImage[],

@@ -1,15 +1,39 @@
+import { Fragment } from "react";
 import { clubData } from "../config/clubData";
+
+// Soporta **negrita** y [texto](url) dentro de los párrafos de clubData.about
+const INLINE_TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|\bHEAT\b)/;
+
+function renderInline(text: string) {
+  return text.split(INLINE_TOKEN).map((part, i) => {
+    if (part === "HEAT") {
+      return <strong key={i} className="font-bold text-red-600">HEAT</strong>;
+    }
+    if (part.startsWith("**")) {
+      return <strong key={i} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      return (
+        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] underline underline-offset-4 hover:text-[#e6c24f]">
+          {link[1]}
+        </a>
+      );
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
 
 export default function About() {
   const { title, paragraphs } = clubData.about;
 
   return (
     <section id="quienes-somos" className="border-b border-white/10 py-20">
-      <div className="mx-auto max-w-3xl px-4">
-        <h2 className="mb-8 text-3xl font-bold uppercase tracking-widest">{title}</h2>
-        {paragraphs.map((p) => (
-          <p key={p} className="mb-4 leading-relaxed text-neutral-300">
-            {p}
+      <div className="mx-auto max-w-5xl px-5">
+        <h2 className="mb-8 text-4xl font-bold uppercase tracking-widest">{title}</h2>
+        {paragraphs.map((p, i) => (
+          <p key={p} className={`mb-4 leading-relaxed text-neutral-300 ${i === 0 ? "text-xl sm:text-2xl" : ""}`}>
+            {renderInline(p)}
           </p>
         ))}
       </div>

@@ -6,9 +6,7 @@ export default function Gallery() {
 
   return (
     <section id="galeria" className="overflow-hidden border-b border-white/10 py-20">
-      <div className="mx-auto max-w-6xl px-4">
-        <h2 className="mb-10 text-3xl font-bold uppercase tracking-widest">Galería</h2>
-      </div>
+      <h2 className="mx-auto mb-10 max-w-6xl px-4 text-3xl font-bold uppercase tracking-widest">Galería</h2>
 
       <div className="gallery-scene">
         <div className="gallery-ring" style={{ "--n": photos.length } as CSSProperties}>
