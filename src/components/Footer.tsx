@@ -12,7 +12,7 @@ export default function Footer() {
   const { location, schedule, social, legal, legalText } = clubData;
 
   return (
-    <footer id="contacto" className="py-16">
+    <footer className="py-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-3">
         <div className="space-y-3 text-sm text-neutral-400">
           <h3 className="text-lg font-bold uppercase tracking-widest text-white">Ubicación</h3>

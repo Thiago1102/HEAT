@@ -33,7 +33,7 @@ export interface NavLink {
 }
 
 export interface Offering {
-  icon: "music" | "sparkles" | "wine" | "crown";
+  image: string;
   title: string;
   description: string;
 }
@@ -110,7 +110,7 @@ export const clubData = {
 
   about: {
     paragraphs: [
-      "HEAT nace con una idea simple: una noche intensa de principio a fin.",
+      "HEAT nace con una idea simple: una noche intensa de principio a fin",
       "Situada en una ubicación privilegiada en el corazón de Madrid, [HEAT Madrid](https://www.instagram.com/heat_madrid/) redefine el concepto de club nocturno. Nuestro espacio de **dos plantas** combina una pista principal vibrante con exclusivos reservados VIP, ofreciendo el equilibrio perfecto entre elegancia, diversión y cercanía.",
     ],
   } as AboutSection,
@@ -118,10 +118,9 @@ export const clubData = {
   offerings: {
     title: "Qué ofrecemos",
     items: [
-      { icon: "music", title: "Música en directo", description: "Los mejores DJs de house, techno y latin, cada fin de semana." },
-      { icon: "sparkles", title: "Noches temáticas", description: "Producciones especiales, lanzamientos y fiestas de temporada." },
-      { icon: "wine", title: "Barra premium", description: "Cócteles de autor y botellas selectas para compartir." },
-      { icon: "crown", title: "Zonas privadas", description: "Espacios exclusivos para grupos y celebraciones." },
+      { image: "/media/brindis-detalle.jpeg", title: "Noches temáticas", description: "Producciones especiales, lanzamientos y fiestas de temporada." },
+      { image: "/media/mesa-royal-bliss.jpeg", title: "Barra premium", description: "Cócteles de autor y botellas selectas para compartir." },
+      { image: "/media/sala-privada.jpeg", title: "Zonas privadas", description: "Espacios exclusivos para grupos y celebraciones." },
     ],
   } as OfferingsSection,
 
@@ -155,10 +154,18 @@ export const clubData = {
   ] as ScheduleItem[],
 
   location: {
-    address: "Calle Ejemplo 123, 28001 Madrid",
-    mapsUrl: "https://maps.google.com/?q=Calle+Ejemplo+123+Madrid",
+    address: "C. del Poeta Joan Maragall, 38, Tetuán, 28020 Madrid",
+    mapsUrl:
+      "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd4229d67bc7590b:0xa5a38b41140504ed?sa=X&ved=1t:8290&ictx=111",
+    embedUrl:
+      "https://www.google.com/maps?q=C.+del+Poeta+Joan+Maragall,+38,+28020+Madrid&z=15&output=embed",
     phone: "+34 600 000 000",
     email: "info@heatclub.com",
+  },
+
+  contact: {
+    nearby: "Santiago Bernabéu",
+    instagramUrl: "https://www.instagram.com/heat_madrid/",
   },
 
   whatsapp: {

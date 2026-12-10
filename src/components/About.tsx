@@ -15,7 +15,7 @@ function renderInline(text: string) {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
       return (
-        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] underline underline-offset-4 hover:text-[#e6c24f]">
+        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-red-600 underline underline-offset-4 hover:text-red-500">
           {link[1]}
         </a>
       );
@@ -29,10 +29,10 @@ export default function About() {
 
   return (
     <section id="quienes-somos" className="border-b border-white/10 py-20">
-      <div className="mx-auto max-w-5xl px-5">
+      <div className="mx-auto max-w-5xl px-5 text-center">
         <h2 className="mb-8 text-4xl font-bold uppercase tracking-widest">{title}</h2>
         {paragraphs.map((p, i) => (
-          <p key={p} className={`mb-4 leading-relaxed text-neutral-300 ${i === 0 ? "text-xl sm:text-2xl" : ""}`}>
+          <p key={p} className={`mb-4 leading-relaxed text-neutral-300 ${i === 0 ? "text-2xl sm:text-3xl lg:text-4xl" : ""}`}>
             {renderInline(p)}
           </p>
         ))}

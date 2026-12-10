@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Nanum Gothic", sans-serif;
   --font-brand: "Rubik Spray Paint", sans-serif;
   --animate-header-fade: header-fade 0.8s ease-out both;
 
@@ -38,7 +39,7 @@ body {
   display: grid;
   place-self: center;
   transform-style: preserve-3d;
-  animation: gallery-spin 32s linear infinite;
+  animation: gallery-spin 48s linear infinite;
 }
 
 @keyframes gallery-spin {
@@ -63,7 +64,7 @@ body {
 
 @media (max-width: 640px) {
   .gallery-card {
-    --w: 11em;
+    --w: 14em;
   }
 }
 

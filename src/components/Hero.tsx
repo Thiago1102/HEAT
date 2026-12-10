@@ -63,7 +63,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/45" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-[#D4AF37] sm:text-sm">{subtitle}</p>
+        <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-red-500 sm:text-sm">{subtitle}</p>
         <h1 ref={titleRef} className="text-red-600">
           <BrandName className="text-5xl sm:text-7xl md:text-9xl" />
         </h1>
@@ -72,13 +72,13 @@ export default function Hero() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#D4AF37] px-10 py-4 text-sm font-bold uppercase tracking-[0.25em] text-black transition hover:bg-[#e6c24f]"
+            className="bg-red-700 px-10 py-4 text-sm font-bold uppercase tracking-[0.25em] text-white transition hover:bg-red-600"
           >
             Reservar
           </a>
           <a
             href="#quienes-somos"
-            className="border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+            className="border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:border-red-600 hover:text-red-500"
           >
             Quiénes somos
           </a>
