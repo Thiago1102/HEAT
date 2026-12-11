@@ -1,6 +1,7 @@
 import { Instagram, MapPin, MessageCircle } from "lucide-react";
 import { clubData, whatsappUrl } from "../config/clubData";
 import { useLanguage } from "../lib/useLanguage";
+import Reveal from "./Reveal";
 
 export default function Contact() {
   const { location, contact } = clubData;
@@ -8,7 +9,7 @@ export default function Contact() {
 
   return (
     <section id="contacto" className="border-b border-white/10 py-20">
-      <div className="mx-auto mb-12 grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
+      <Reveal className="mx-auto mb-12 grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
         <div className="space-y-4 text-neutral-300">
           <h2 className="text-lg font-bold uppercase tracking-widest text-white">{t.contact}</h2>
           <p>{t.contactTagline}</p>
@@ -41,7 +42,7 @@ export default function Contact() {
           referrerPolicy="no-referrer-when-downgrade"
           className="h-80 w-full border border-red-600/60 shadow-[0_0_30px_rgba(220,38,38,0.45)] md:h-[32rem]"
         />
-      </div>
+      </Reveal>
     </section>
   );
 }

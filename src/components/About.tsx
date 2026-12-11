@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { clubData } from "../config/clubData";
 import { useLanguage } from "../lib/useLanguage";
+import Reveal from "./Reveal";
 
 // Soporta **negrita** y [texto](url) dentro de los párrafos de clubData.about
 const INLINE_TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|\bHEAT\b)/;
@@ -32,14 +33,14 @@ export default function About() {
 
   return (
     <section id="quienes-somos" className="border-b border-white/10 py-20">
-      <div className="mx-auto max-w-5xl px-5 text-center">
+      <Reveal className="mx-auto max-w-5xl px-5 text-center">
         <h2 className="mb-8 text-4xl font-bold uppercase tracking-widest">{title}</h2>
         {paragraphs.map((p, i) => (
           <p key={p} className={`mb-4 leading-relaxed text-neutral-300 ${i === 0 ? "text-2xl sm:text-3xl lg:text-4xl" : ""}`}>
             {renderInline(p)}
           </p>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -2,8 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
-import { clubData, whatsappUrl } from "../config/clubData";
-import { formatDate } from "../lib/format";
+import { whatsappUrl } from "../config/clubData";
 import { useLanguage } from "../lib/useLanguage";
 import BrandName from "./BrandName";
 
@@ -40,14 +39,7 @@ export default function Hero() {
     { scope: titleRef },
   );
 
-  const { t, locale, pick } = useLanguage();
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = [...clubData.events]
-    .filter((e) => e.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const next = upcoming.find((e) => e.featured) ?? upcoming[0];
-
-  const subtitle = next ? `${formatDate(next.date, locale)} · ${pick(next.title)}` : pick(clubData.tagline);
+  const { t } = useLanguage();
 
   return (
     <section id="top" className="relative h-screen w-full overflow-hidden bg-[#050505] text-white">
@@ -65,7 +57,6 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/45" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-red-500 sm:text-sm">{subtitle}</p>
         <h1 ref={titleRef} className="text-red-600">
           <BrandName className="text-5xl sm:text-7xl md:text-9xl" />
         </h1>
