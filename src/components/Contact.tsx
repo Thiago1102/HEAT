@@ -1,15 +1,17 @@
 import { Instagram, MapPin, MessageCircle } from "lucide-react";
 import { clubData, whatsappUrl } from "../config/clubData";
+import { useLanguage } from "../lib/useLanguage";
 
 export default function Contact() {
   const { location, contact } = clubData;
+  const { t } = useLanguage();
 
   return (
     <section id="contacto" className="border-b border-white/10 py-20">
       <div className="mx-auto mb-12 grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
         <div className="space-y-4 text-neutral-300">
-          <h2 className="text-lg font-bold uppercase tracking-widest text-white">Contacto</h2>
-          <p>En el corazón de Madrid.</p>
+          <h2 className="text-lg font-bold uppercase tracking-widest text-white">{t.contact}</h2>
+          <p>{t.contactTagline}</p>
           <a href={location.mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-2 hover:text-white">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {location.address}
           </a>
@@ -33,7 +35,7 @@ export default function Contact() {
           </div>
         </div>
         <iframe
-          title={`Mapa de ${location.address}`}
+          title={`${t.mapOf} ${location.address}`}
           src={location.embedUrl}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

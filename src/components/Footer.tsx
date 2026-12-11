@@ -1,5 +1,6 @@
 import { Clock, Facebook, Instagram, Mail, MapPin, Music2, Phone, Youtube, type LucideIcon } from "lucide-react";
 import { clubData, type SocialLink } from "../config/clubData";
+import { useLanguage } from "../lib/useLanguage";
 
 const socialIcons: Record<SocialLink["name"], LucideIcon> = {
   instagram: Instagram,
@@ -10,12 +11,13 @@ const socialIcons: Record<SocialLink["name"], LucideIcon> = {
 
 export default function Footer() {
   const { location, schedule, social, legal, legalText } = clubData;
+  const { t, pick } = useLanguage();
 
   return (
     <footer className="py-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-3">
         <div className="space-y-3 text-sm text-neutral-400">
-          <h3 className="text-lg font-bold uppercase tracking-widest text-white">Ubicación</h3>
+          <h3 className="text-lg font-bold uppercase tracking-widest text-white">{t.location}</h3>
           <a href={location.mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-2 hover:text-white">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {location.address}
           </a>
@@ -28,19 +30,19 @@ export default function Footer() {
         </div>
 
         <div className="space-y-3 text-sm text-neutral-400">
-          <h3 className="text-lg font-bold uppercase tracking-widest text-white">Horarios</h3>
+          <h3 className="text-lg font-bold uppercase tracking-widest text-white">{t.hours}</h3>
           {schedule.map((s) => (
-            <p key={s.days} className="flex items-start gap-2">
+            <p key={s.hours} className="flex items-start gap-2">
               <Clock className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                <strong className="text-neutral-200">{s.days}:</strong> {s.hours}
+                <strong className="text-neutral-200">{pick(s.days)}:</strong> {s.hours}
               </span>
             </p>
           ))}
         </div>
 
         <div className="space-y-3 text-sm text-neutral-400">
-          <h3 className="text-lg font-bold uppercase tracking-widest text-white">Síguenos</h3>
+          <h3 className="text-lg font-bold uppercase tracking-widest text-white">{t.followUs}</h3>
           <div className="flex gap-3">
             {social.map((s) => {
               const Icon = socialIcons[s.name];
@@ -62,18 +64,18 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl space-y-3 border-t border-white/10 px-4 pt-6 text-xs text-neutral-500">
-        <p>{legalText.ageNotice}</p>
+        <p>{pick(legalText.ageNotice)}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-1">
           {legal.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="hover:text-white">
-                {l.label}
+                {pick(l.label)}
               </a>
             </li>
           ))}
         </ul>
         <p>
-          © {new Date().getFullYear()} {clubData.name}. Todos los derechos reservados.
+          © {new Date().getFullYear()} {clubData.name}. {t.rights}
         </p>
       </div>
     </footer>

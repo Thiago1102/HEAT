@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
 import { clubData } from "../config/clubData";
+import { useLanguage } from "../lib/useLanguage";
 
 export default function Gallery() {
+  const { t, pick } = useLanguage();
   const photos = clubData.gallery;
 
   return (
     <section id="galeria" className="overflow-hidden border-b border-white/10 py-20">
-      <h2 className="mx-auto mb-10 max-w-6xl px-4 text-3xl font-bold uppercase tracking-widest">Galería</h2>
+      <h2 className="mx-auto mb-10 max-w-6xl px-4 text-3xl font-bold uppercase tracking-widest">{t.gallery}</h2>
 
       <div className="gallery-scene">
         <div className="gallery-ring" style={{ "--n": photos.length } as CSSProperties}>
@@ -14,7 +16,7 @@ export default function Gallery() {
             <img
               key={img.id}
               src={img.src}
-              alt={img.alt}
+              alt={pick(img.alt)}
               loading="lazy"
               className="gallery-card"
               style={{ "--i": i } as CSSProperties}

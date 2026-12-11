@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { clubData, whatsappUrl } from "../config/clubData";
+import { useLanguage } from "../lib/useLanguage";
 import BrandName from "./BrandName";
+import LanguageSelector from "./LanguageSelector";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { t, pick } = useLanguage();
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 animate-header-fade border-b border-white/10 bg-neutral-950/90 backdrop-blur motion-reduce:animate-none">
@@ -17,30 +20,35 @@ export default function Navbar() {
           {clubData.navLinks.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="text-sm uppercase tracking-wide text-neutral-300 hover:text-white">
-                {l.label}
+                {pick(l.label)}
               </a>
             </li>
           ))}
+          <li>
+            <LanguageSelector />
+          </li>
           <li>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded border border-orange-500 px-4 py-2 text-sm font-semibold uppercase text-orange-500 hover:bg-orange-500 hover:text-black"
+              className="rounded border border-red-600 px-4 py-2 text-sm font-semibold uppercase text-red-500 hover:bg-red-600 hover:text-white"
             >
-              Reservar
+              {t.reserve}
             </a>
           </li>
         </ul>
 
-        <button
-          className="md:hidden"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          <LanguageSelector />
+          <button
+            aria-label={open ? t.closeMenu : t.openMenu}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -52,7 +60,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-2 text-sm uppercase tracking-wide text-neutral-300"
               >
-                {l.label}
+                {pick(l.label)}
               </a>
             </li>
           ))}
@@ -62,9 +70,9 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-2 block rounded bg-orange-500 py-2 text-center text-sm font-semibold uppercase text-black"
+              className="mt-2 block rounded bg-red-700 py-2 text-center text-sm font-semibold uppercase text-white"
             >
-              Reservar
+              {t.reserve}
             </a>
           </li>
         </ul>

@@ -1,8 +1,8 @@
 import { clubData } from "../config/clubData";
 
-export const formatDate = (iso: string, opts?: Intl.DateTimeFormatOptions) =>
+export const formatDate = (iso: string, locale: string, opts?: Intl.DateTimeFormatOptions) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString(
-    clubData.locale,
+    locale,
     opts ?? { weekday: "short", day: "2-digit", month: "short" }
   );
 

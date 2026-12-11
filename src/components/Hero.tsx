@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { clubData, whatsappUrl } from "../config/clubData";
 import { formatDate } from "../lib/format";
+import { useLanguage } from "../lib/useLanguage";
 import BrandName from "./BrandName";
 
 gsap.registerPlugin(SplitText, useGSAP);
@@ -39,13 +40,14 @@ export default function Hero() {
     { scope: titleRef },
   );
 
+  const { t, locale, pick } = useLanguage();
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = [...clubData.events]
     .filter((e) => e.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date));
   const next = upcoming.find((e) => e.featured) ?? upcoming[0];
 
-  const subtitle = next ? `${formatDate(next.date)} · ${next.title}` : clubData.tagline;
+  const subtitle = next ? `${formatDate(next.date, locale)} · ${pick(next.title)}` : pick(clubData.tagline);
 
   return (
     <section id="top" className="relative h-screen w-full overflow-hidden bg-[#050505] text-white">
@@ -74,13 +76,13 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="bg-red-700 px-10 py-4 text-sm font-bold uppercase tracking-[0.25em] text-white transition hover:bg-red-600"
           >
-            Reservar
+            {t.reserve}
           </a>
           <a
             href="#quienes-somos"
             className="border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-[0.25em] text-white transition hover:border-red-600 hover:text-red-500"
           >
-            Quiénes somos
+            {t.about}
           </a>
         </div>
       </div>

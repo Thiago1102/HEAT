@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { clubData } from "../config/clubData";
+import { useLanguage } from "../lib/useLanguage";
 
 // Soporta **negrita** y [texto](url) dentro de los párrafos de clubData.about
 const INLINE_TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|\bHEAT\b)/;
@@ -25,7 +26,9 @@ function renderInline(text: string) {
 }
 
 export default function About() {
-  const { title, paragraphs } = clubData.about;
+  const { pick } = useLanguage();
+  const title = pick(clubData.about.title);
+  const paragraphs = pick(clubData.about.paragraphs);
 
   return (
     <section id="quienes-somos" className="border-b border-white/10 py-20">
